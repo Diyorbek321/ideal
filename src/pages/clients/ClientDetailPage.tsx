@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Archive, ArchiveRestore, ArrowLeft, FileText, History, Pencil, Trash2 } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, FileText, History, Pencil, Printer, Trash2 } from 'lucide-react';
 import { clientsApi } from '@/api';
 import { CLIENT_TYPE_LABELS, KIND_LABELS, METHOD_LABELS, SOURCE_LABELS } from '@/lib/labels';
 import { formatCurrency, formatDate, formatPhone } from '@/lib/utils';
@@ -66,6 +66,7 @@ export default function ClientDetailPage() {
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           <Link to={`/clients/${c.id}/statement`}><Button><FileText className="h-4 w-4" />Hisob varag'i</Button></Link>
+          <Link to={`/clients/${c.id}/invoice`}><Button variant="outline"><Printer className="h-4 w-4" />Buyurtmalar hisob varag'i</Button></Link>
           <Button variant="outline" onClick={() => setEditing(true)}><Pencil className="h-4 w-4" />Tahrirlash</Button>
           <Button variant="outline" onClick={() => setAddingDebt(true)}>Eski qarz</Button>
           <Button variant="ghost" isLoading={archive.isPending} onClick={() => archive.mutate(!c.isArchived)}>

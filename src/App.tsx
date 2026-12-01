@@ -17,6 +17,7 @@ import DebtsPage from './pages/debts/DebtsPage';
 import DefectsPage from './pages/defects/DefectsPage';
 import ClientDetailPage from './pages/clients/ClientDetailPage';
 import ClientStatementPage from './pages/clients/ClientStatementPage';
+import ClientInvoicePage from './pages/clients/ClientInvoicePage';
 import InventoryPage from './pages/inventory/InventoryPage';
 import FinancePage from './pages/finance/FinancePage';
 import ExpensesPage from './pages/expenses/ExpensesPage';
@@ -83,6 +84,7 @@ export default function App() {
                 <Route path="advances" element={<RequireRole roles={[...staff]}><AdvancesPage /></RequireRole>} />
                 <Route path="clients/:id" element={<RequireRole roles={[...staff]}><ClientDetailPage /></RequireRole>} />
                 <Route path="clients/:id/statement" element={<RequireRole roles={[...staff]}><ClientStatementPage /></RequireRole>} />
+                <Route path="clients/:id/invoice" element={<RequireRole roles={[...staff]}><ClientInvoicePage /></RequireRole>} />
                 <Route path="product-types" element={<RequireRole roles={[...staff]}><ProductTypesPage /></RequireRole>} />
                 <Route path="inventory" element={<RequireRole roles={[...staff, 'PRINTER']}><InventoryPage /></RequireRole>} />
                 <Route path="debts" element={<RequireRole roles={[...staff]}><DebtsPage /></RequireRole>} />

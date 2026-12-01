@@ -354,9 +354,38 @@ export interface RefundInput {
   note?: string;
 }
 
+/** Hisob varaqdagi buyurtma pozitsiyasi */
+export interface StatementItem {
+  productType: string;
+  material: string | null;
+  widthCm: number;
+  heightCm: number;
+  /** bitta dona maydoni */
+  areaM2: number;
+  quantity: number;
+  finishing: string[];
+  unitPrice: number;
+  total: number;
+}
+
+export interface StatementWork {
+  orderId: string;
+  number: string;
+  date: string;
+  status: OrderStatus | 'ESKI_QARZ';
+  description: string;
+  amount: number;
+  paid: number;
+  cancelled: boolean;
+  legacy?: boolean;
+  items: StatementItem[];
+  discount: number;
+  installationPrice: number;
+}
+
 export interface ClientStatement {
   client: { id: string; name: string; type: ClientType; inn: string | null; contactPerson: string | null; phones: string[]; address: string | null };
-  works: Array<{ orderId: string; number: string; date: string; status: OrderStatus | 'ESKI_QARZ'; description: string; amount: number; paid: number; cancelled: boolean; legacy?: boolean }>;
+  works: StatementWork[];
   payments: Array<{ id: string; date: string; orderNumber: string | null; amount: number; method: PaymentMethod; kind: PaymentKind; note: string | null }>;
   /** Oldindan to'lov daftari (eng eskisi yuqorida) */
   balance: { amount: number; entries: BalanceEntry[] };

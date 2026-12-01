@@ -27,7 +27,10 @@ export default function ClientStatementPage() {
           <Button variant="outline" size="icon" onClick={() => navigate(-1)} aria-label="Orqaga"><ArrowLeft className="h-4 w-4" /></Button>
           <h1 className="text-2xl font-bold text-gray-900">Hisob varag'i</h1>
         </div>
-        <Button onClick={() => window.print()}><Printer className="h-4 w-4" />Chop etish / PDF</Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => navigate(`/clients/${id}/invoice`)}>Buyurtmalar bo'yicha batafsil</Button>
+          <Button onClick={() => window.print()}><Printer className="h-4 w-4" />Chop etish / PDF</Button>
+        </div>
       </div>
 
       <div className="print-area mx-auto max-w-[800px] rounded-xl border border-gray-100 bg-white p-8 text-[13px] leading-relaxed text-black">
